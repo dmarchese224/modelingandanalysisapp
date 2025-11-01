@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilot Fatigue Model - Fatigue Analysis</title>
+    <link rel="icon" type="image/png" href="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/ca1844bb-df0e-4b46-affd-90f6d72a0391.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/ca1844bb-df0e-4b46-affd-90f6d72a0391.png" alt="Pilot Fatigue Model Logo" class="app-logo">
+                <div class="header-text">
+                    <h1>Pilot Fatigue Model</h1>
+                    <p class="subtitle">Fatigue Modeling Based Sleep &amp; Performance Analysis</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="card input-section">
+                <div class="card__header">
+                    <h2>Schedule Input</h2>
+                </div>
+                <div class="card__body">
+                    <form id="scheduleForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="homeTimeZone">Home Base Time Zone</label>
+                                <select id="homeTimeZone" class="form-control">
+                                    <option value="-5">Eastern (UTC-5)</option>
+                                    <option value="-6">Central (UTC-6)</option>
+                                    <option value="-7">Mountain (UTC-7)</option>
+                                    <option value="-8">Pacific (UTC-8)</option>
+                                    <option value="0">London (UTC+0)</option>
+                                    <option value="9">Tokyo (UTC+9)</option>
+                                    <option value="10">Sydney (UTC+10)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h3 class="flight-leg-title">Flight Legs</h3>
+                        <div id="flightLegsContainer">
+                            <!-- Flight legs will be added here -->
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn btn--secondary" id="addLegBtn">+ Add Flight Leg</button>
+                            <button type="button" class="btn btn--primary" id="analyzeBtn">Analyze Schedule</button>
+                            <button type="button" class="btn btn--outline" id="resetBtn">Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section (Initially Hidden) -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <!-- Overall Metrics Card -->
+                <section class="card metrics-card">
+                    <div class="card__header">
+                        <h2>Overall Pairing Assessment</h2>
+                    </div>
+                    <div class="card__body">
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <div class="metric-label">Average Effectiveness</div>
+                                <div class="metric-value" id="avgEffectiveness">--</div>
+                                <div class="effectiveness-bar">
+                                    <div class="effectiveness-fill" id="effectivenessBar"></div>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">Risk Level</div>
+                                <div class="metric-value" id="riskLevel">--</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">Total Duty Time</div>
+                                <div class="metric-value" id="totalDuty">--</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">Total Sleep Opportunity</div>
+                                <div class="metric-value" id="totalSleep">--</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Timeline Visualization -->
+                <section class="card timeline-card">
+                    <div class="card__header">
+                        <h2>Schedule Timeline</h2>
+                    </div>
+                    <div class="card__body">
+                        <div id="timelineContainer" class="timeline-container"></div>
+                    </div>
+                </section>
+
+                <!-- Sleep Action Plan -->
+                <section class="card action-plan-card">
+                    <div class="card__header">
+                        <h2>🎯 Your Sleep Action Plan</h2>
+                    </div>
+                    <div class="card__body">
+                        <div id="actionPlanContainer" class="action-plan-list"></div>
+                    </div>
+                </section>
+
+                <!-- Detailed Recommendations -->
+                <section class="card recommendations-card">
+                    <div class="card__header">
+                        <h2>Detailed Sleep Strategy</h2>
+                    </div>
+                    <div class="card__body">
+                        <div id="recommendationsContainer" class="recommendations-content"></div>
+                    </div>
+                </section>
+
+                <!-- Hotel Optimization -->
+                <section class="card hotel-card">
+                    <div class="card__header">
+                        <h2>🏨 Hotel Sleep Optimization</h2>
+                    </div>
+                    <div class="card__body">
+                        <div class="hotel-checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-icon">🌡️</div>
+                                <div class="checklist-content">
+                                    <strong>Temperature:</strong> Set room to 60-67°F (15-19°C). Cool temperature promotes deeper sleep and faster sleep onset.
+                                </div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">🌙</div>
+                                <div class="checklist-content">
+                                    <strong>Darkness:</strong> Use blackout curtains or sleep mask. Light suppresses melatonin production and disrupts circadian rhythm.
+                                </div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">🔇</div>
+                                <div class="checklist-content">
+                                    <strong>Noise Control:</strong> Use earplugs or white noise machine. Consistent sound masks disruptive noises.
+                                </div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">🛏️</div>
+                                <div class="checklist-content">
+                                    <strong>Bedding:</strong> Request breathable, comfortable materials. Avoid heavy blankets that can cause overheating.
+                                </div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">📵</div>
+                                <div class="checklist-content">
+                                    <strong>Pre-Sleep Routine:</strong> 30-60 minutes before bed: dim lights, avoid screens, consider light stretching or reading.
+                                </div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">❄️</div>
+                                <div class="checklist-content">
+                                    <strong>Room Setup:</strong> Arrive early to adjust AC/heating. Allow time for room to reach optimal temperature before sleep.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Concepts Explanation -->
+                <section class="card concepts-card">
+                    <div class="card__header">
+                        <h2>💡 Understanding Your Scores</h2>
+                    </div>
+                    <div class="card__body">
+                        <div class="concepts-grid">
+                            <div class="concept-item">
+                                <h4>Effectiveness Score</h4>
+                                <p>Based on biomathematical fatigue modeling, this represents your predicted cognitive performance and alertness:</p>
+                                <ul>
+                                    <li><span class="status-dot status-green"></span> <strong>90-100%:</strong> Optimal performance, well-rested</li>
+                                    <li><span class="status-dot status-yellow"></span> <strong>77-90%:</strong> Acceptable, monitor fatigue levels</li>
+                                    <li><span class="status-dot status-orange"></span> <strong>70-77%:</strong> Caution, high fatigue risk</li>
+                                    <li><span class="status-dot status-red"></span> <strong>&lt;70%:</strong> Critical fatigue, high safety risk</li>
+                                </ul>
+                            </div>
+                            <div class="concept-item">
+                                <h4>Circadian Rhythm</h4>
+                                <p>Your internal 24-hour clock affects when you naturally feel alert or sleepy:</p>
+                                <ul>
+                                    <li><strong>WOCL (2-6 AM):</strong> Window of Circadian Low - your body's lowest alertness period</li>
+                                    <li><strong>Post-lunch dip (2-4 PM):</strong> Natural afternoon energy decrease</li>
+                                    <li><strong>Time zone changes:</strong> Eastbound flights are harder to adjust to than westbound</li>
+                                </ul>
+                            </div>
+                            <div class="concept-item">
+                                <h4>Sleep Tank Model</h4>
+                                <p>Think of sleep as a tank that depletes with wakefulness and refills with sleep:</p>
+                                <ul>
+                                    <li>Each hour awake depletes ~6.25% of your sleep reserve</li>
+                                    <li>Each hour of sleep restores ~12.5% of your sleep reserve</li>
+                                    <li>You need adequate opportunity to refill during layovers</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
